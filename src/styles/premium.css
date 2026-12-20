@@ -3,7 +3,7 @@
    lifts shared components and key pages to a "private bank" finish:
    porcelain surfaces, deep midnight navy, champagne-gold detailing, soft
    layered depth. The official logo is never recoloured and always sits on
-   a light surface. Typography stays "Noto Sans", Arial, sans-serif.
+   a light surface. Typography stays "Roboto", Arial, sans-serif.
    Rules use an `html` prefix so they win over page styles loaded later
    without !important. No markup or behaviour depends on this file. */
 
@@ -43,13 +43,13 @@
 
   --neo-radius: 16px;
   --neo-radius-sm: 12px;
-  --neo-font: "Noto Sans", Arial, sans-serif;
-  --sans: "Noto Sans", Arial, sans-serif;
-  --heading: "Noto Sans", Arial, sans-serif;
+  --neo-font: "Roboto", Arial, sans-serif;
+  --sans: "Roboto", Arial, sans-serif;
+  --heading: "Roboto", Arial, sans-serif;
 }
 
 html body {
-  font-family: "Noto Sans", Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
   font-feature-settings: "tnum" 1;
   background: var(--background-secondary);
 }

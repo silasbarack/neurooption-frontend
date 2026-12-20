@@ -7,7 +7,7 @@
 button,
 select,
 input {
-  font-family: "Noto Sans", Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
 }
 
 button {
@@ -78,7 +78,7 @@ button {
 
 .account-balance-selector {
   position: relative;
-  font-family: "Noto Sans", Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
   background: var(--surface-primary);
   border: 1px solid var(--border-primary);
   border-radius: 14px;

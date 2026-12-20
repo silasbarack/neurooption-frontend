@@ -677,7 +677,7 @@ function drawTextPill(
   background: string,
   foreground = "#ffffff",
 ) {
-  context.font = "400 11px 'Noto Sans', Arial, sans-serif";
+  context.font = "400 11px 'Roboto', Arial, sans-serif";
   const pillWidth = context.measureText(text).width + 14;
   const canvasWidth = context.canvas.width / (context.getTransform().a || 1);
   x = clamp(x, 4, Math.max(4, canvasWidth - pillWidth - 4));
@@ -1364,7 +1364,7 @@ function drawBottomPanel(
   context.stroke();
 
   context.fillStyle = CHART_TEXT;
-  context.font = "400 11px 'Noto Sans', Arial, sans-serif";
+  context.font = "400 11px 'Roboto', Arial, sans-serif";
   context.textAlign = "left";
   context.textBaseline = "top";
   context.fillText(panel.title, left + 8, top + 5);
@@ -1474,7 +1474,7 @@ function drawKenyaTimeAxis(
   width: number,
   height: number,
 ) {
-  context.font = "400 10px 'Noto Sans', Arial, sans-serif";
+  context.font = "400 10px 'Roboto', Arial, sans-serif";
   context.fillStyle = CHART_TEXT_MUTED;
   context.textBaseline = "middle";
 
@@ -1711,7 +1711,7 @@ function TradingChartComponent({
 
     if (sourceCandles.length < 2) {
       context.fillStyle = CHART_TEXT_MUTED;
-      context.font = "400 14px 'Noto Sans', Arial, sans-serif";
+      context.font = "400 14px 'Roboto', Arial, sans-serif";
       context.textAlign = "center";
       context.textBaseline = "middle";
       context.fillText("Waiting for market data…", width / 2, height / 2);
@@ -1721,7 +1721,7 @@ function TradingChartComponent({
     const normalizedIndicators = uniqueCanonicalIndicators(selectedIndicators);
     const fullCandles = sourceCandles.slice(-MAX_HISTORY_CANDLES);
 
-    context.font = "400 11px 'Noto Sans', Arial, sans-serif";
+    context.font = "400 11px 'Roboto', Arial, sans-serif";
     const left = width < 560 ? 8 : 14;
     const latestPriceText = fullCandles[fullCandles.length - 1].close.toFixed(asset.precision);
     const rightSpace = clamp(context.measureText(latestPriceText).width + 22, 70, 120);
@@ -1904,12 +1904,12 @@ function TradingChartComponent({
     drawTextPill(context, formatDuration(remaining), expiryX - 92, top + 16, CHART_EXPIRY, CHART_EXPIRY_TEXT);
 
     context.fillStyle = CHART_TEXT;
-    context.font = "400 13px 'Noto Sans', Arial, sans-serif";
+    context.font = "400 13px 'Roboto', Arial, sans-serif";
     context.textAlign = "center";
     context.textBaseline = "middle";
     context.fillText(timeframe, expiryX - 28, chartBottom - 44);
 
-    context.font = "400 12px 'Noto Sans', Arial, sans-serif";
+    context.font = "400 12px 'Roboto', Arial, sans-serif";
     context.fillText(formatDuration(remaining).slice(3), expiryX - 28, chartBottom - 25);
 
     activeTrades.forEach((trade) => {
@@ -1953,7 +1953,7 @@ function TradingChartComponent({
     let legendX = left;
     let legendRow = 0;
     overlaySeries.slice(0, 6).forEach((series) => {
-      context.font = "400 11px 'Noto Sans', Arial, sans-serif";
+      context.font = "400 11px 'Roboto', Arial, sans-serif";
       const labelWidth = context.measureText(series.name).width + 14;
       if (legendX + labelWidth > right) { legendX = left; legendRow += 1; }
       if (legendRow > 1) return;
@@ -1965,7 +1965,7 @@ function TradingChartComponent({
     });
 
     context.fillStyle = CHART_TEXT;
-    context.font = "400 11px 'Noto Sans', Arial, sans-serif";
+    context.font = "400 11px 'Roboto', Arial, sans-serif";
     context.textAlign = "right";
     context.textBaseline = "middle";
 

@@ -8,7 +8,7 @@
   justify-items: center;
   align-content: start;
   padding: 40px 16px 48px;
-  font-family: "Noto Sans", Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
   color: var(--text-primary);
   background: var(--background-primary);
 }
@@ -83,7 +83,7 @@
   border-radius: 12px;
   background: var(--surface-primary);
   color: var(--text-primary);
-  font: 500 15px "Noto Sans", Arial, sans-serif;
+  font: 500 15px "Roboto", Arial, sans-serif;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -110,7 +110,7 @@
   border-radius: 12px;
   background: var(--negative);
   color: var(--text-on-brand);
-  font: 800 14px "Noto Sans", Arial, sans-serif;
+  font: 800 14px "Roboto", Arial, sans-serif;
   letter-spacing: 0.06em;
   cursor: pointer;
   box-shadow: var(--shadow-md);

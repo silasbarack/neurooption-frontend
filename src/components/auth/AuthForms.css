@@ -9,7 +9,7 @@
   display: grid;
   place-items: center;
   padding: 24px 16px;
-  font-family: "Noto Sans", Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
   color: var(--text-primary);
   background:
     radial-gradient(800px 420px at 10% -10%, var(--accent-soft), transparent 62%),
