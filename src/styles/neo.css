@@ -1,4 +1,4 @@
-/* NeuroOption design system: white surfaces, navy and turquoise accents, Noto Sans.
+/* NeuroOption design system: white surfaces, navy and turquoise accents, Roboto.
    Loaded once from main.tsx; every page builds on these tokens. */
 
 :root {
@@ -31,7 +31,7 @@
   --neo-radius: 14px;
   --neo-radius-sm: 10px;
   --neo-shadow: var(--shadow-lg);
-  --neo-font: "Noto Sans", Arial, sans-serif;
+  --neo-font: "Roboto", Arial, sans-serif;
   --neo-bottom-nav: 64px;
 
   color-scheme: light;

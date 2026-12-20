@@ -101,7 +101,7 @@
     <path d="M296 222 L304 222 L306 240 L294 240 Z" fill="#0d1a33"/>
 
     <!-- Chips: the real protections -->
-    <g font-family="Noto Sans, Arial, sans-serif" font-weight="700" font-size="14" filter="url(#chipShadow)">
+    <g font-family="Roboto, Arial, sans-serif" font-weight="700" font-size="14" filter="url(#chipShadow)">
       <g transform="translate(70 112)">
         <rect width="112" height="40" rx="20" fill="#ffffff"/>
         <circle cx="20" cy="20" r="11" fill="#dff0f3"/>

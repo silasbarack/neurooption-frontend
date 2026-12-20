@@ -1,7 +1,7 @@
 /* NeuroOption homepage, editorial edition. Warm ivory and sand paper, deep
    navy ink, a single ocean-teal accent, hairline rules and a serif italic
    for emphasis. Calm and print-like, the opposite of a dark terminal. The
-   logo always sits on a light surface. Body font: "Noto Sans", Arial. */
+   logo always sits on a light surface. Body font: "Roboto", Arial. */
 .ho {
   --ho-paper: #faf8f3;
   --ho-sand: #f2eee5;
@@ -18,7 +18,7 @@
   overflow-y: auto;
   background: var(--ho-paper);
   color: var(--ho-ink);
-  font-family: "Noto Sans", Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
 }

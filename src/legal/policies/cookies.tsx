@@ -310,7 +310,7 @@ const policy: Policy = {
           <h3>7.2 Google Fonts</h3>
           <ul>
             <li>
-              <strong>What it is.</strong> A Google service that delivers web typefaces. The NeuroOption website uses the Noto Sans typeface from Google Fonts.
+              <strong>What it is.</strong> A Google service that delivers web typefaces. The NeuroOption website uses the Roboto typeface from Google Fonts.
             </li>
             <li>
               <strong>When it loads.</strong> When you open any page of the website, your browser requests the font style sheet and font files from Google's font servers.

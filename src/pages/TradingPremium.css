@@ -23,7 +23,7 @@
   --nt-shadow: var(--shadow-lg);
   --nt-chart-bg: var(--chart-bg);
 
-  font-family: "Noto Sans", Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
   background: var(--nt-bg);
 }
 

@@ -1,7 +1,7 @@
 /* Base document styles. Colours live in styles/brand.css. */
 :root {
-  --sans: "Noto Sans", Arial, sans-serif;
-  --heading: "Noto Sans", Arial, sans-serif;
+  --sans: "Roboto", Arial, sans-serif;
+  --heading: "Roboto", Arial, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 16px/1.5 var(--sans);

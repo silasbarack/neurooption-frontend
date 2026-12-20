@@ -1,5 +1,5 @@
 /* Client support tickets. */
-.sp { max-width: 1120px; margin: 0 auto; padding: 8px 0 40px; color: var(--text-primary); font-family: "Noto Sans", Arial, sans-serif; }
+.sp { max-width: 1120px; margin: 0 auto; padding: 8px 0 40px; color: var(--text-primary); font-family: "Roboto", Arial, sans-serif; }
 .sp *, .sp *::before, .sp *::after { box-sizing: border-box; }
 .sp h1, .sp h2, .sp p { margin: 0; }
 .sp-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

@@ -24,7 +24,7 @@
   min-height: 100vh;
   background: var(--np-bg);
   color: var(--np-text);
-  font-family: "Noto Sans", Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
 }
 
 .np-container {

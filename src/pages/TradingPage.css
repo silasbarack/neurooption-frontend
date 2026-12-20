@@ -124,7 +124,7 @@
   color: var(--nt-text);
   background: var(--surface-primary);
   box-shadow: var(--shadow-sm);
-  font-family: "Noto Sans", Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
   font-weight: 700;
   pointer-events: auto;
 }
