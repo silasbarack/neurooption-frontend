@@ -57,7 +57,7 @@ export default function AccountBalanceSelector({
   });
 
   return (
-    <div className="account-balance-selector" ref={rootRef}>
+    <div className="account-balance-selector" data-account={accountType} ref={rootRef}>
       <button
         type="button"
         className="balance-info"

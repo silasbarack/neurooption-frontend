@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, ArrowUpRight, Award, CircleCheck, CircleHelp, CreditCard, LoaderCircle, Lock, Mail, Menu, Plus,
-  ShieldCheck, Smartphone, X,
+  Activity, ArrowDownRight, ArrowRight, ArrowUpRight, CandlestickChart, CircleCheck, Clock3, CreditCard, Expand,
+  Keyboard, Layers, LoaderCircle, Lock, Mail, Menu, PenLine, Plus, ShieldCheck, Smartphone, Wallet, X,
 } from "lucide-react";
 
 import Logo from "../components/branding/Logo";
@@ -13,13 +13,13 @@ import { formatChange, formatPrice, useQuotes } from "../components/markets/useQ
 import { api } from "../api/api";
 import type { MarketQuote } from "../api";
 import { getToken } from "../utils/storage";
-import "./Home.css";
+import "./Landing.css";
 
 const NAV = [
-  { label: "Platform", to: "#platform" },
   { label: "Markets", to: "#markets" },
-  { label: "Demo", to: "#demo" },
-  { label: "Payments", to: "#payments" },
+  { label: "Terminal", to: "#terminal" },
+  { label: "Accounts", to: "#accounts" },
+  { label: "Funding", to: "#funding" },
   { label: "FAQ", to: "#faq" },
   { label: "Help", to: "/help" },
 ];
@@ -34,33 +34,17 @@ const FACTS = [
   { value: "KES", label: "M-Pesa deposits" },
 ];
 
-const FEATURES = [
-  { title: "Charts that read clearly", text: "Candlestick, line and bar charts, drawing tools and a black or white canvas. Calm by design, so the price stays the focus." },
-  { title: "22 indicators, tuned your way", text: "Moving averages, Bollinger Bands, Ichimoku, RSI, MACD, Stochastic and more, each with its own settings." },
-  { title: "Fourteen timeframes", text: "From 5-second candles to the daily chart, switched in one tap." },
-  { title: "The payout, before you trade", text: "Every asset shows its payout up front, and it stays locked until your trade closes." },
-  { title: "Kenya time, everywhere", text: "Charts, trades and history all run on East Africa Time." },
-  { title: "One account, every screen", text: "Desktop, tablet or phone in the browser, with nothing to install." },
-];
 
-const BADGES = [
-  { glyph: "1", title: "First Trade", text: "Complete your first trade" },
-  { glyph: "7", title: "7 Day Streak", text: "Trade 7 days in a row" },
-  { glyph: "25", title: "Profit Master", text: "Win 25 trades" },
-  { glyph: "100", title: "Century Club", text: "Complete 100 trades" },
-];
 
 const DEMO_REFILLS = ["$20,000", "$50,000", "$60,000", "$100,000"];
+const TIMEFRAME_CHIPS = ["5s", "10s", "15s", "30s", "1m", "2m", "3m", "5m", "10m", "15m", "30m", "1h", "4h", "1D"];
+const INDICATOR_CHIPS = ["Moving Average", "Bollinger Bands", "Ichimoku", "RSI", "MACD", "Stochastic", "ATR", "Parabolic SAR", "+14 more"];
+const DRAWING_TOOLS = ["Trend line", "Horizontal", "Vertical", "Rectangle", "Fibonacci", "Brush", "Text"];
 
-const STEPS = [
-  { title: "Create your account", text: "Sign up and confirm your email address." },
-  { title: "Practise on demo", text: "Trade live-moving prices with virtual funds." },
-  { title: "Go real with M-Pesa", text: "Fund your real account in KES when you are ready." },
-];
 
 const SECURITY = [
   { icon: <Lock size={18} />, title: "Encrypted throughout", text: "HTTPS everywhere and passwords stored hashed." },
-  { icon: <ShieldCheck size={18} />, title: "Verified accounts", text: "Email and identity (KYC) checks protect your account." },
+  { icon: <ShieldCheck size={18} />, title: "Verified accounts", text: "Email confirmation and identity (KYC) checks protect every account." },
   { icon: <Smartphone size={18} />, title: "You approve every deposit", text: "M-Pesa asks for your PIN on your own phone." },
   { icon: <CreditCard size={18} />, title: "Reviewed withdrawals", text: "Each withdrawal is checked before it is paid." },
 ];
@@ -106,7 +90,7 @@ function sparkPath(seed: string, up: boolean) {
 function Spark({ quote }: { quote: MarketQuote }) {
   const up = quote.changePercent >= 0;
   return (
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className={`ho-spark ${up ? "is-up" : "is-down"}`}>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className={`mx-spark ${up ? "is-up" : "is-down"}`}>
       <path d={sparkPath(quote.symbol, up)} />
     </svg>
   );
@@ -119,105 +103,11 @@ function NavLinkItem({ to, label, className, onClick }: { to: string; label: Rea
 }
 
 function PrimaryLink({ to, children, className = "" }: { to: string; children: ReactNode; className?: string }) {
-  return <Link to={to} className={`ho-btn ho-btn-primary ${className}`}>{children}</Link>;
-}
-
-/** Section heading with a running number, in the editorial style. */
-function SectionHead({ index, label, title, children }: { index: string; label: string; title: ReactNode; children?: ReactNode }) {
-  return (
-    <header className="ho-head">
-      <p className="ho-kicker"><span>{index}</span>{label}</p>
-      <h2>{title}</h2>
-      {children}
-    </header>
-  );
+  return <Link to={to} className={`mx-btn mx-btn-primary ${className}`}>{children}</Link>;
 }
 
 function shortName(symbol: string) {
   return symbol.replace(/\s*OTC$/i, "");
-}
-
-/** The real trading screen in a browser window, with the phone screen beside it. */
-function HeroScreens() {
-  return (
-    <div className="ho-screens" aria-label="The NeuroOption trading screen in a browser and on a phone">
-      <figure className="ho-window">
-        <div className="ho-window-bar" aria-hidden="true">
-          <span /><span /><span />
-          <em>neurooption.com/trading</em>
-        </div>
-        <img
-          src="/landing/screens/trading-desktop.webp?v=2"
-          srcSet="/landing/screens/trading-desktop-960.webp?v=2 960w, /landing/screens/trading-desktop.webp?v=2 1600w"
-          sizes="(max-width: 900px) 92vw, 700px"
-          alt="NeuroOption trading screen on desktop: EUR/USD OTC candlestick chart with the trade panel"
-          width={1600}
-          height={1000}
-          fetchPriority="high"
-          decoding="async"
-        />
-      </figure>
-      <figure className="ho-handset">
-        <img
-          src="/landing/screens/trading-mobile.webp?v=2"
-          alt="NeuroOption trading screen on a phone: live chart with BUY and SELL buttons"
-          width={585}
-          height={1266}
-          decoding="async"
-        />
-      </figure>
-    </div>
-  );
-}
-
-/** Live prices as a market board: one row per asset. */
-function MarketBoard() {
-  const { quotes, live } = useQuotes();
-  const [tab, setTab] = useState("All");
-  const rows = useMemo(() => {
-    if (tab !== "All") return quotes.filter((q) => q.category === tab).slice(0, 8);
-    // A mix across markets, then the rest of the feed.
-    const wanted = ["EUR/USD OTC", "BTC/USD OTC", "Gold OTC", "US100 OTC", "Tesla OTC", "GBP/JPY OTC", "ETH/USD OTC", "Apple OTC"];
-    const picked = wanted.map((s) => quotes.find((q) => q.symbol === s)).filter((q): q is MarketQuote => Boolean(q));
-    return [...picked, ...quotes.filter((q) => !picked.includes(q))].slice(0, 8);
-  }, [quotes, tab]);
-  return (
-    <div className="ho-board">
-      <div className="ho-board-top">
-        <div className="ho-board-tabs" role="tablist" aria-label="Market categories">
-          {BOARD_TABS.map((t) => (
-            <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className={tab === t.key ? "is-active" : ""} onClick={() => setTab(t.key)}>
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <span className={`ho-board-state ${live ? "is-live" : ""}`}><i aria-hidden="true" />{live ? "Live" : "Connecting…"}</span>
-      </div>
-      <table className="ho-board-table">
-        <thead>
-          <tr><th scope="col">Asset</th><th scope="col">Price</th><th scope="col">Change</th><th scope="col" className="ho-col-trend">Trend</th><th scope="col">Payout</th><th scope="col"><span className="ho-sr-only">Trade</span></th></tr>
-        </thead>
-        <tbody>
-          {rows.map((q) => (
-            <tr key={q.symbol}>
-              <th scope="row">
-                <span className="ho-board-asset">
-                  <AssetIcon symbol={q.symbol} size={30} />
-                  <span><b>{shortName(q.symbol)}</b><small>{q.label}</small></span>
-                </span>
-              </th>
-              <td className="ho-num">{formatPrice(q)}</td>
-              <td className={`ho-num ${q.changePercent >= 0 ? "is-up" : "is-down"}`}>{formatChange(q.changePercent)}</td>
-              <td className="ho-col-trend"><Spark quote={q} /></td>
-              <td><span className="ho-payout">{q.payout}%</span></td>
-              <td><Link to="/trading" className="ho-board-go" aria-label={`Trade ${shortName(q.symbol)}`}><ArrowUpRight size={16} /></Link></td>
-            </tr>
-          ))}
-          {!rows.length && <tr><td colSpan={6} className="ho-empty">No markets in this category right now.</td></tr>}
-        </tbody>
-      </table>
-    </div>
-  );
 }
 
 function Newsletter() {
@@ -241,16 +131,16 @@ function Newsletter() {
   }
 
   return (
-    <section className="ho-news" aria-labelledby="ho-news-title">
-      <div className="ho-news-icon"><Mail size={22} aria-hidden="true" /></div>
-      <div className="ho-news-copy">
-        <h2 id="ho-news-title">Stay updated</h2>
+    <section className="mx-news" aria-labelledby="mx-news-title">
+      <div className="mx-news-icon"><Mail size={22} aria-hidden="true" /></div>
+      <div className="mx-news-copy">
+        <h2 id="mx-news-title">Stay updated</h2>
         <p>Platform news, new markets and product improvements. A few emails a month, unsubscribe any time.</p>
       </div>
-      <form className="ho-news-form" onSubmit={submit} noValidate>
-        <label htmlFor="ho-news-email" className="ho-sr-only">Email address</label>
+      <form className="mx-news-form" onSubmit={submit} noValidate>
+        <label htmlFor="mx-news-email" className="mx-sr-only">Email address</label>
         <input
-          id="ho-news-email"
+          id="mx-news-email"
           type="email"
           inputMode="email"
           autoComplete="email"
@@ -259,11 +149,11 @@ function Newsletter() {
           onChange={(e) => setEmail(e.target.value)}
           required
         />
-        <button type="submit" className="ho-btn ho-btn-primary" disabled={state === "busy" || !email.trim()}>
-          {state === "busy" ? <><LoaderCircle size={16} className="ho-spin" aria-hidden="true" /> Subscribing…</> : <>Subscribe <ArrowRight size={16} aria-hidden="true" /></>}
+        <button type="submit" className="mx-btn mx-btn-primary" disabled={state === "busy" || !email.trim()}>
+          {state === "busy" ? <><LoaderCircle size={16} className="mx-spin" aria-hidden="true" /> Subscribing…</> : <>Subscribe <ArrowRight size={16} aria-hidden="true" /></>}
         </button>
         {message && (
-          <p className={`ho-news-note ${state === "error" ? "is-error" : "is-ok"}`} role={state === "error" ? "alert" : "status"}>
+          <p className={`mx-news-note ${state === "error" ? "is-error" : "is-ok"}`} role={state === "error" ? "alert" : "status"}>
             {state === "done" && <CircleCheck size={15} aria-hidden="true" />} {message}
           </p>
         )}
@@ -287,7 +177,7 @@ function MobileMenu({ onClose, children }: { onClose: () => void; children: Reac
     const focusables = () => Array.from(portalRef.current?.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]',
     ) ?? []).filter((node) => node.getClientRects().length > 0);
-    const frame = requestAnimationFrame(() => portalRef.current?.querySelector<HTMLElement>(".ho-menu-close")?.focus({ preventScroll: true }));
+    const frame = requestAnimationFrame(() => portalRef.current?.querySelector<HTMLElement>(".mx-menu-close")?.focus({ preventScroll: true }));
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") { event.preventDefault(); onClose(); return; }
       if (event.key !== "Tab") return;
@@ -309,8 +199,152 @@ function MobileMenu({ onClose, children }: { onClose: () => void; children: Reac
     };
   }, [onClose]);
   return createPortal(
-    <div ref={portalRef} className="ho ho-mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">{children}</div>,
+    <div ref={portalRef} className="mx mx-mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">{children}</div>,
     document.body,
+  );
+}
+
+
+/** Section heading: a small label, a title and an optional intro. */
+function SectionHead({ label, title, children }: { label: string; title: ReactNode; children?: ReactNode }) {
+  return (
+    <header className="mx-head">
+      <p className="mx-label">{label}</p>
+      <h2>{title}</h2>
+      {children}
+    </header>
+  );
+}
+
+/** Live prices scrolling under the header. Duplicated once so the loop is seamless. */
+function TickerTape({ quotes }: { quotes: MarketQuote[] }) {
+  const items = quotes.slice(0, 16);
+  if (!items.length) return null;
+  const row = (hidden: boolean) => (
+    <ul className="mx-tape-row" aria-hidden={hidden || undefined}>
+      {items.map((q) => (
+        <li key={q.symbol}>
+          <AssetIcon symbol={q.symbol} size={18} />
+          <b>{shortName(q.symbol)}</b>
+          <span className="mx-num">{formatPrice(q)}</span>
+          <span className={`mx-num ${q.changePercent >= 0 ? "is-up" : "is-down"}`}>{formatChange(q.changePercent)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className="mx-tape" aria-label="Live prices">
+      <div className="mx-tape-track">{row(false)}{row(true)}</div>
+    </div>
+  );
+}
+
+/** The real trading terminal, captured from the app, with two live readouts from the price feed. */
+function HeroTerminal({ quotes, live }: { quotes: MarketQuote[]; live: boolean }) {
+  const lead = quotes.find((q) => q.symbol === "EUR/USD OTC") ?? quotes[0];
+  const crypto = quotes.find((q) => q.symbol === "BTC/USD OTC");
+  return (
+    <div className="mx-hero-visual">
+      <figure className="mx-frame">
+        <div className="mx-frame-bar" aria-hidden="true">
+          <span /><span /><span />
+          <em><Lock size={11} /> neurooption.com/trading</em>
+        </div>
+        <img
+          src="/landing/screens/terminal-desktop.webp"
+          srcSet="/landing/screens/terminal-desktop-960.webp 960w, /landing/screens/terminal-desktop.webp 1600w"
+          sizes="(max-width: 1000px) 94vw, 760px"
+          alt="The NeuroOption trading terminal: EUR/USD OTC candlestick chart with the trade ticket and UP and DOWN buttons"
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="async"
+        />
+      </figure>
+      <figure className="mx-phone">
+        <img src="/landing/screens/terminal-mobile.webp" alt="The NeuroOption terminal on a phone" width={585} height={1266} decoding="async" />
+      </figure>
+      {lead && (
+        <div className="mx-float mx-float-a" aria-hidden="true">
+          <small><i className={live ? "is-live" : ""} />{shortName(lead.symbol)}</small>
+          <b className="mx-num">{formatPrice(lead)}</b>
+          <span className={`mx-num ${lead.changePercent >= 0 ? "is-up" : "is-down"}`}>{formatChange(lead.changePercent)}</span>
+        </div>
+      )}
+      {crypto && (
+        <div className="mx-float mx-float-b" aria-hidden="true">
+          <small>Payout locked</small>
+          <b className="mx-num">{crypto.payout}%</b>
+          <span>{shortName(crypto.symbol)}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Live market grid with category tabs, and the biggest movers from the same feed. */
+function MarketOverview({ quotes, live }: { quotes: MarketQuote[]; live: boolean }) {
+  const [tab, setTab] = useState("All");
+  const rows = useMemo(() => {
+    if (tab !== "All") return quotes.filter((q) => q.category === tab).slice(0, 8);
+    const wanted = ["EUR/USD OTC", "BTC/USD OTC", "Gold OTC", "US100 OTC", "Tesla OTC", "GBP/JPY OTC", "ETH/USD OTC", "Apple OTC"];
+    const picked = wanted.map((s) => quotes.find((q) => q.symbol === s)).filter((q): q is MarketQuote => Boolean(q));
+    return [...picked, ...quotes.filter((q) => !picked.includes(q))].slice(0, 8);
+  }, [quotes, tab]);
+  const movers = useMemo(() => [...quotes].sort((a, b) => Math.abs(b.changePercent) - Math.abs(a.changePercent)).slice(0, 4), [quotes]);
+  return (
+    <div className="mx-markets">
+      <div className="mx-grid-card">
+        <div className="mx-grid-top">
+          <div className="mx-tabs" role="tablist" aria-label="Market categories">
+            {BOARD_TABS.map((t) => (
+              <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className={tab === t.key ? "is-active" : ""} onClick={() => setTab(t.key)}>
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <span className={`mx-state ${live ? "is-live" : ""}`}><i aria-hidden="true" />{live ? "Live feed" : "Connecting…"}</span>
+        </div>
+        <table className="mx-table">
+          <thead>
+            <tr><th scope="col">Instrument</th><th scope="col">Last</th><th scope="col">Change</th><th scope="col" className="mx-col-trend">Trend</th><th scope="col">Payout</th><th scope="col"><span className="mx-sr-only">Trade</span></th></tr>
+          </thead>
+          <tbody>
+            {rows.map((q) => (
+              <tr key={q.symbol}>
+                <th scope="row">
+                  <span className="mx-asset">
+                    <AssetIcon symbol={q.symbol} size={28} />
+                    <span><b>{shortName(q.symbol)}</b><small>{q.label}</small></span>
+                  </span>
+                </th>
+                <td className="mx-num">{formatPrice(q)}</td>
+                <td className={`mx-num ${q.changePercent >= 0 ? "is-up" : "is-down"}`}>
+                  {q.changePercent >= 0 ? <ArrowUpRight size={14} aria-hidden="true" /> : <ArrowDownRight size={14} aria-hidden="true" />}{formatChange(q.changePercent)}
+                </td>
+                <td className="mx-col-trend"><Spark quote={q} /></td>
+                <td><span className="mx-payout mx-num">{q.payout}%</span></td>
+                <td><Link to="/trading" className="mx-go" aria-label={`Trade ${shortName(q.symbol)}`}>Trade</Link></td>
+              </tr>
+            ))}
+            {!rows.length && <tr><td colSpan={6} className="mx-empty">No markets in this category right now.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <aside className="mx-movers" aria-label="Biggest moves today">
+        <h3>Biggest moves</h3>
+        <ul>
+          {movers.map((q) => (
+            <li key={q.symbol}>
+              <AssetIcon symbol={q.symbol} size={24} />
+              <span><b>{shortName(q.symbol)}</b><small className="mx-num">{formatPrice(q)}</small></span>
+              <span className={`mx-move mx-num ${q.changePercent >= 0 ? "is-up" : "is-down"}`}>{formatChange(q.changePercent)}</span>
+            </li>
+          ))}
+        </ul>
+        <Link to="/markets" className="mx-link">All markets <ArrowRight size={14} aria-hidden="true" /></Link>
+      </aside>
+    </div>
   );
 }
 
@@ -318,186 +352,202 @@ export default function LandingPage() {
   const signedIn = Boolean(getToken());
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const { quotes, live } = useQuotes();
 
   useEffect(() => {
-    document.title = "NeuroOption | Trade with clarity, not noise";
+    document.title = "NeuroOption | Professional trading terminal";
   }, []);
 
   return (
-    <div className="ho">
-      <header className="ho-header">
-        <div className="ho-container ho-header-inner">
-          <Link to="/" className="ho-logo" aria-label="NeuroOption home"><Logo /></Link>
-          <nav className="ho-nav" aria-label="Main">
-            {NAV.map((item) => <NavLinkItem key={item.label} to={item.to} label={item.label} className="ho-nav-link" />)}
+    <div className="mx">
+      <header className="mx-header">
+        <div className="mx-container mx-header-inner">
+          <Link to="/" className="mx-logo" aria-label="NeuroOption home"><Logo /></Link>
+          <nav className="mx-nav" aria-label="Main">
+            {NAV.map((item) => <NavLinkItem key={item.label} to={item.to} label={item.label} className="mx-nav-link" />)}
           </nav>
-          <div className="ho-header-actions">
+          <div className="mx-header-actions">
             {signedIn ? (
-              <PrimaryLink to="/trading" className="ho-btn-sm">Open platform <ArrowRight size={15} aria-hidden="true" /></PrimaryLink>
+              <PrimaryLink to="/trading" className="mx-btn-sm">Open terminal <ArrowRight size={15} aria-hidden="true" /></PrimaryLink>
             ) : (
               <>
-                <Link to="/login" className="ho-text-link">Sign in</Link>
-                <PrimaryLink to="/register" className="ho-btn-sm">Create account</PrimaryLink>
+                <Link to="/login" className="mx-text-link">Sign in</Link>
+                <PrimaryLink to="/register" className="mx-btn-sm">Create account</PrimaryLink>
               </>
             )}
           </div>
-          <button type="button" className="ho-menu-btn" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
+          <button type="button" className="mx-menu-btn" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
             <Menu size={22} />
           </button>
         </div>
+        <TickerTape quotes={quotes} />
       </header>
 
       {menuOpen && (
         <MobileMenu onClose={closeMenu}>
-          <div className="ho-mobile-head">
-            <Link to="/" className="ho-logo" onClick={() => setMenuOpen(false)}><Logo /></Link>
-            <button type="button" className="ho-menu-btn ho-menu-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}><X size={22} /></button>
+          <div className="mx-mobile-head">
+            <Link to="/" className="mx-logo" onClick={() => setMenuOpen(false)}><Logo /></Link>
+            <button type="button" className="mx-menu-btn mx-menu-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}><X size={22} /></button>
           </div>
           <nav aria-label="Mobile">
             {NAV.map((item) => <NavLinkItem key={item.label} to={item.to} label={item.label} onClick={() => setMenuOpen(false)} />)}
           </nav>
-          <div className="ho-mobile-actions">
-            {signedIn ? <PrimaryLink to="/trading">Open platform</PrimaryLink> : <>
+          <div className="mx-mobile-actions">
+            {signedIn ? <PrimaryLink to="/trading">Open terminal</PrimaryLink> : <>
               <PrimaryLink to="/register">Create account</PrimaryLink>
-              <Link to="/login" className="ho-btn ho-btn-outline">Sign in</Link>
+              <Link to="/login" className="mx-btn mx-btn-ghost">Sign in</Link>
             </>}
           </div>
         </MobileMenu>
       )}
 
       <main>
-        <section className="ho-hero">
-          <div className="ho-container">
-            <div className="ho-hero-grid">
-              <div className="ho-hero-copy">
-                <p className="ho-kicker">Fixed-time trading platform</p>
-                <h1>Trade with <em>clarity,</em> not noise.</h1>
-                <p className="ho-lead">
-                  A calm, fast trading platform for 100+ global markets. Learn on a free demo account,
-                  then trade for real with <span className="ho-nowrap">M-Pesa</span> when you are ready.
-                </p>
-                <div className="ho-hero-cta">
-                  <PrimaryLink to="/trading">Start on demo <ArrowRight size={17} aria-hidden="true" /></PrimaryLink>
-                  <Link to="/register" className="ho-btn ho-btn-outline">Open an account</Link>
-                </div>
+        <section className="mx-hero">
+          <div className="mx-container mx-hero-grid">
+            <div className="mx-hero-copy">
+              <p className="mx-pill"><i aria-hidden="true" />Fixed-time trading terminal · OTC markets 24/7</p>
+              <h1>The trading terminal, <span>refined.</span></h1>
+              <p className="mx-lead">
+                Professional charts, 22 indicators and fourteen timeframes across 100+ OTC markets.
+                Practise free on demo, then trade in KES with <span className="mx-nowrap">M-Pesa</span> when you are ready.
+              </p>
+              <div className="mx-hero-cta">
+                <PrimaryLink to="/trading">Open the demo terminal <ArrowRight size={17} aria-hidden="true" /></PrimaryLink>
+                {!signedIn && <Link to="/register" className="mx-btn mx-btn-ghost">Create account</Link>}
               </div>
-              <HeroScreens />
+              <dl className="mx-facts">
+                {FACTS.map((f) => <div key={f.label}><dt>{f.label}</dt><dd className="mx-num">{f.value}</dd></div>)}
+              </dl>
             </div>
-            <dl className="ho-facts">
-              {FACTS.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
-            </dl>
+            <HeroTerminal quotes={quotes} live={live} />
           </div>
         </section>
 
-        <section className="ho-section" id="markets">
-          <div className="ho-container">
-            <SectionHead index="01" label="Markets" title={<>The market, <em>at a glance.</em></>}>
-              <p className="ho-intro">Live prices and the payout for every asset, before you open a single trade. <Link to="/markets" className="ho-inline-link">See all markets <ArrowRight size={14} aria-hidden="true" /></Link></p>
+        <section className="mx-section" id="markets">
+          <div className="mx-container">
+            <SectionHead label="Markets" title="Every market, one live grid.">
+              <p className="mx-intro">Prices, daily change and the payout for each instrument, straight from the platform's price feed.</p>
             </SectionHead>
-            <MarketBoard />
+            <MarketOverview quotes={quotes} live={live} />
           </div>
         </section>
 
-        <section className="ho-section ho-section-sand" id="platform">
-          <div className="ho-container ho-split">
-            <SectionHead index="02" label="Platform" title={<>Built to be <em>read,</em> not decoded.</>}>
-              <p className="ho-intro">Every tool a fixed-time trader needs, arranged so the price always comes first.</p>
-              <PrimaryLink to="/trading" className="ho-head-cta">Open the platform <ArrowRight size={17} aria-hidden="true" /></PrimaryLink>
+        <section className="mx-section mx-section-alt" id="terminal">
+          <div className="mx-container">
+            <SectionHead label="Terminal" title="Built around the chart.">
+              <p className="mx-intro">Everything a fixed-time trader needs, arranged so the price is always the first thing you read.</p>
             </SectionHead>
-            <ol className="ho-features">
-              {FEATURES.map((f, i) => (
-                <li key={f.title}>
-                  <span className="ho-feature-num">{String(i + 1).padStart(2, "0")}</span>
-                  <div><h3>{f.title}</h3><p>{f.text}</p></div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="ho-section" id="demo">
-          <div className="ho-container ho-duo">
-            <article className="ho-panel ho-panel-ink">
-              <p className="ho-kicker"><span>03</span>Demo</p>
-              <h2>A demo that <em>never runs dry.</em></h2>
-              <p>Practise on live-moving prices with virtual funds. When your balance drops below $10,000, refill it in one tap.</p>
-              <div className="ho-refills" aria-label="Demo refill amounts">
-                {DEMO_REFILLS.map((amount) => <span key={amount}>{amount}</span>)}
-              </div>
-              <Link to="/trading" className="ho-btn ho-btn-light">Try the demo <ArrowRight size={17} aria-hidden="true" /></Link>
-            </article>
-            <article className="ho-panel">
-              <p className="ho-kicker"><span>04</span>Achievements</p>
-              <h2>Progress you <em>can see.</em></h2>
-              <p>Earn badges as you trade, from your first trade to the Veteran badge at 1,000 trades.</p>
-              <ul className="ho-badges">
-                {BADGES.map((b) => (
-                  <li key={b.title}>
-                    <span className="ho-badge-medal" aria-hidden="true"><Award size={16} /><b>{b.glyph}</b></span>
-                    <span><b>{b.title}</b><small>{b.text}</small></span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section className="ho-section ho-section-sand" id="start">
-          <div className="ho-container">
-            <SectionHead index="05" label="Get started" title={<>Three steps to <em>your first trade.</em></>} />
-            <ol className="ho-steps">
-              {STEPS.map((s, i) => (
-                <li key={s.title}>
-                  <span className="ho-step-num">Step {i + 1}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="ho-section" id="security">
-          <div className="ho-container ho-security">
-            <img className="ho-shield" src="/landing/security-emblem.svg" alt="" width={600} height={440} loading="lazy" decoding="async" />
-            <div>
-              <SectionHead index="06" label="Security" title={<>Your security <em>comes first.</em></>} />
-              <ul className="ho-rules">
-                {SECURITY.map((item) => (
-                  <li key={item.title}>
-                    <span className="ho-rule-icon" aria-hidden="true">{item.icon}</span>
-                    <div><h3>{item.title}</h3><p>{item.text}</p></div>
-                  </li>
-                ))}
-              </ul>
+            <div className="mx-bento">
+              <article className="mx-tile mx-tile-wide">
+                <span className="mx-tile-icon"><Activity size={18} aria-hidden="true" /></span>
+                <h3>22 indicators, each tunable</h3>
+                <p>Trend, momentum and volatility studies with their own periods and colours.</p>
+                <ul className="mx-chips">{INDICATOR_CHIPS.map((c) => <li key={c}>{c}</li>)}</ul>
+              </article>
+              <article className="mx-tile">
+                <span className="mx-tile-icon"><Clock3 size={18} aria-hidden="true" /></span>
+                <h3>Fourteen timeframes</h3>
+                <p>From 5-second candles to the daily chart.</p>
+                <ul className="mx-chips mx-chips-mono">{TIMEFRAME_CHIPS.map((c) => <li key={c}>{c}</li>)}</ul>
+              </article>
+              <article className="mx-tile">
+                <span className="mx-tile-icon"><CandlestickChart size={18} aria-hidden="true" /></span>
+                <h3>Candles, bars or line</h3>
+                <p>Switch chart types and a dark or light canvas without losing your place.</p>
+              </article>
+              <article className="mx-tile">
+                <span className="mx-tile-icon"><PenLine size={18} aria-hidden="true" /></span>
+                <h3>Drawing tools</h3>
+                <ul className="mx-chips">{DRAWING_TOOLS.map((c) => <li key={c}>{c}</li>)}</ul>
+              </article>
+              <article className="mx-tile">
+                <span className="mx-tile-icon"><Layers size={18} aria-hidden="true" /></span>
+                <h3>Payout shown first</h3>
+                <p>Every asset shows its payout before you trade, and it stays locked until the trade closes.</p>
+              </article>
+              <article className="mx-tile mx-tile-full">
+                <span className="mx-tile-icon"><Expand size={18} aria-hidden="true" /></span>
+                <h3>Fullscreen and hotkeys</h3>
+                <p>Take the chart fullscreen and trade from the keyboard.</p>
+                <span className="mx-keys" aria-hidden="true"><Keyboard size={14} /> <kbd>↑</kbd><kbd>↓</kbd></span>
+              </article>
             </div>
           </div>
         </section>
 
-        <section className="ho-section ho-section-sand" id="payments">
-          <div className="ho-container">
-            <SectionHead index="07" label="Payments" title={<>Money in, money out, <em>simply.</em></>} />
-            <ul className="ho-pay">
+        <section className="mx-section" id="accounts">
+          <div className="mx-container">
+            <SectionHead label="Accounts" title="Demo and real, one switch apart.">
+              <p className="mx-intro">Both accounts live in the same terminal. Switch from the balance menu at the top of the screen.</p>
+            </SectionHead>
+            <div className="mx-accounts">
+              <article className="mx-account is-demo">
+                <header><span className="mx-tag">Demo</span><Wallet size={18} aria-hidden="true" /></header>
+                <p className="mx-account-big mx-num">$10,000<small>virtual funds to start</small></p>
+                <ul>
+                  <li><CircleCheck size={15} aria-hidden="true" /> Live-moving prices, no real money</li>
+                  <li><CircleCheck size={15} aria-hidden="true" /> Refill below $10,000 in one tap</li>
+                </ul>
+                <div className="mx-refills" aria-label="Demo refill amounts">{DEMO_REFILLS.map((a) => <span key={a} className="mx-num">{a}</span>)}</div>
+                <Link to="/trading" className="mx-btn mx-btn-ghost">Open demo <ArrowRight size={16} aria-hidden="true" /></Link>
+              </article>
+              <article className="mx-account is-real">
+                <header><span className="mx-tag">Real</span><Smartphone size={18} aria-hidden="true" /></header>
+                <p className="mx-account-big mx-num">KES<small>funded with M-Pesa</small></p>
+                <ul>
+                  <li><CircleCheck size={15} aria-hidden="true" /> Approve each deposit with your M-Pesa PIN</li>
+                  <li><CircleCheck size={15} aria-hidden="true" /> Withdrawals reviewed, then paid to M-Pesa</li>
+                  <li><CircleCheck size={15} aria-hidden="true" /> Identity verification (KYC) before payouts</li>
+                </ul>
+                <PrimaryLink to={signedIn ? "/finance" : "/register"}>{signedIn ? "Fund your account" : "Open a real account"} <ArrowRight size={16} aria-hidden="true" /></PrimaryLink>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-section mx-section-alt" id="funding">
+          <div className="mx-container mx-funding">
+            <SectionHead label="Funding" title="Money in and out, in KES.">
+              <p className="mx-intro">M-Pesa is live today. Card deposits are on the way.</p>
+            </SectionHead>
+            <ul className="mx-pay">
               {PAYMENTS.map((p) => (
                 <li key={p.brand}>
-                  <span className="ho-pay-logo"><PaymentLogo brand={p.brand} label={p.name} /></span>
+                  <span className="mx-pay-logo"><PaymentLogo brand={p.brand} label={p.name} /></span>
                   <div><h3>{p.name}</h3><p>{p.text}</p></div>
-                  <span className={`ho-pay-status ${p.live ? "is-live" : ""}`}>{p.live ? <><CircleCheck size={14} aria-hidden="true" /> Available</> : "Coming soon"}</span>
+                  <span className={`mx-pay-status ${p.live ? "is-live" : ""}`}>{p.live ? <><CircleCheck size={13} aria-hidden="true" /> Available</> : "Coming soon"}</span>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section className="ho-section" id="faq">
-          <div className="ho-container ho-split">
-            <SectionHead index="08" label="FAQ" title={<>Questions, <em>answered.</em></>}>
-              <p className="ho-intro">Anything else? <Link to="/help" className="ho-inline-link">Visit the Help Center <ArrowRight size={14} aria-hidden="true" /></Link></p>
+        <section className="mx-section" id="security">
+          <div className="mx-container mx-security">
+            <SectionHead label="Security" title="Protected at every step.">
+              <p className="mx-intro">Your account, your money and your data are guarded by the same checks on every screen.</p>
             </SectionHead>
-            <div className="ho-faq">
+            <ul className="mx-rules">
+              {SECURITY.map((item) => (
+                <li key={item.title}>
+                  <span className="mx-rule-icon" aria-hidden="true">{item.icon}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="mx-section mx-section-alt" id="faq">
+          <div className="mx-container mx-split">
+            <SectionHead label="FAQ" title="Questions, answered.">
+              <p className="mx-intro">Anything else? <Link to="/help" className="mx-link">Visit the Help Center <ArrowRight size={14} aria-hidden="true" /></Link></p>
+            </SectionHead>
+            <div className="mx-faq">
               {FAQ.map((item) => (
                 <details key={item.q}>
-                  <summary><CircleHelp size={18} aria-hidden="true" /><span>{item.q}</span><Plus size={18} className="ho-faq-plus" aria-hidden="true" /></summary>
+                  <summary><span>{item.q}</span><Plus size={18} className="mx-faq-plus" aria-hidden="true" /></summary>
                   <p>{item.a}</p>
                 </details>
               ))}
@@ -505,51 +555,52 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="ho-cta">
-          <div className="ho-container ho-cta-inner">
-            <h2>Clarity is one <em>click away.</em></h2>
-            <div className="ho-hero-cta">
-              <Link to="/trading" className="ho-btn ho-btn-light">Start on demo <ArrowRight size={17} aria-hidden="true" /></Link>
-              {!signedIn && <Link to="/register" className="ho-btn ho-btn-line">Create account</Link>}
+        <section className="mx-cta">
+          <div className="mx-container mx-cta-inner">
+            <div>
+              <h2>Open the terminal in seconds.</h2>
+              <p>Start on demo with virtual funds. No deposit needed.</p>
+            </div>
+            <div className="mx-hero-cta">
+              <PrimaryLink to="/trading">Start on demo <ArrowRight size={17} aria-hidden="true" /></PrimaryLink>
+              {!signedIn && <Link to="/register" className="mx-btn mx-btn-ghost">Create account</Link>}
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="ho-footer">
-        <div className="ho-container">
-          <div className="ho-footer-grid">
-            <div className="ho-footer-brand">
-              <Link to="/" className="ho-logo" aria-label="NeuroOption home"><Logo loading="lazy" /></Link>
-              <p>Trade with clarity, not noise.</p>
+      <footer className="mx-footer">
+        <div className="mx-container">
+          <div className="mx-footer-grid">
+            <div className="mx-footer-brand">
+              <Link to="/" className="mx-logo" aria-label="NeuroOption home"><Logo loading="lazy" /></Link>
+              <p>A professional fixed-time trading terminal for OTC markets.</p>
               <Newsletter />
             </div>
-            <div className="ho-footer-col">
+            <div className="mx-footer-col">
               <h3>Trading</h3>
-              <Link to="/trading">Trading platform</Link>
+              <Link to="/trading">Trading terminal</Link>
               <Link to="/markets">Markets</Link>
               <Link to="/trading">Demo account</Link>
-              <Link to="/achievements">Achievements</Link>
               <Link to="/history">Trade history</Link>
             </div>
-            <div className="ho-footer-col">
+            <div className="mx-footer-col">
               <h3>Account</h3>
               <Link to="/finance">Deposits</Link>
               <Link to="/finance?tab=withdraw">Withdrawals</Link>
               <Link to="/settings#verification">Verification</Link>
               <Link to="/support">Contact support</Link>
             </div>
-            <div className="ho-footer-col">
+            <div className="mx-footer-col">
               <h3>Legal</h3>
               <Link to="/legal/terms">Terms and conditions</Link>
               <Link to="/legal/privacy">Privacy policy</Link>
               <Link to="/legal/risk-disclosure">Risk disclosure</Link>
               <Link to="/legal/aml-kyc">AML and KYC policy</Link>
-              <Link to="/legal">All policies</Link>
             </div>
           </div>
-          <p className="ho-risk"><ShieldCheck size={16} aria-hidden="true" /><span><b>Risk warning.</b> Fixed-time trading involves a high risk of losing the money you invest, and you may lose your full stake. Only trade with money you can afford to lose.</span></p>
-          <div className="ho-footer-bottom">
+          <p className="mx-risk"><ShieldCheck size={16} aria-hidden="true" /><span><b>Risk warning.</b> Fixed-time trading involves a high risk of losing the money you invest, and you may lose your full stake. Past results do not predict future ones. Only trade with money you can afford to lose.</span></p>
+          <div className="mx-footer-bottom">
             <p>© {new Date().getFullYear()} NeuroOption. All rights reserved.</p>
             <p>Prices shown are OTC quotes.</p>
           </div>

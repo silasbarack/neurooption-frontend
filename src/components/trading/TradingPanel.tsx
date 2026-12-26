@@ -179,8 +179,9 @@ export default function TradingPanel({
         className="nt-buy"
         disabled={!canTrade}
         onClick={() => onTrade("BUY")}
+        aria-label={payout !== null ? `Up, payout ${payout}%` : "Up"}
       >
-        <span>Buy</span>
+        <span>Up</span>
         {payout !== null && <small className="nt-trade-button-payout">{payout}%</small>}
         <ArrowUpRight size={20} aria-hidden="true" />
       </button>
@@ -190,8 +191,9 @@ export default function TradingPanel({
         className="nt-sell"
         disabled={!canTrade}
         onClick={() => onTrade("SELL")}
+        aria-label={payout !== null ? `Down, payout ${payout}%` : "Down"}
       >
-        <span>Sell</span>
+        <span>Down</span>
         {payout !== null && <small className="nt-trade-button-payout">{payout}%</small>}
         <ArrowDownRight size={20} aria-hidden="true" />
       </button>
@@ -233,7 +235,7 @@ export default function TradingPanel({
                   <AssetIcon symbol={trade.asset} size={16} />
                   <span>{trade.asset}</span>
                 </span>
-                <span className="nt-open-trade-side">{trade.side}</span>
+                <span className="nt-open-trade-side">{trade.side === "BUY" ? "Up" : "Down"}</span>
                 <span className="nt-open-trade-amount">{formatMoney(trade.stakeAmount, trade.currency)}</span>
                 <span className="nt-open-trade-meta">
                   <span title="Payout locked when the trade was accepted">{trade.payoutPercent}%</span>

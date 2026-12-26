@@ -75,13 +75,13 @@ const CHART_PALETTES = {
   black: {
     panel: "rgba(0, 0, 0, 0.55)",
     panelAlt: "rgba(0, 0, 0, 0.35)",
-    text: "#C9D6E3",
-    textMuted: "#8FA3B8",
-    grid: "rgba(173, 199, 222, 0.07)",
-    gridSoft: "rgba(173, 199, 222, 0.06)",
-    divider: "rgba(173, 199, 222, 0.16)",
-    expiry: "#17ADB4", // --brand-accent
-    expiryText: "#0D315E", // --brand-primary
+    text: "#C3CCDD",
+    textMuted: "#7F8BA3",
+    grid: "rgba(140, 164, 210, 0.07)",
+    gridSoft: "rgba(140, 164, 210, 0.05)",
+    divider: "rgba(140, 164, 210, 0.16)",
+    expiry: "#2F7BFF", // electric blue accent
+    expiryText: "#FFFFFF",
   },
   white: {
     panel: "rgba(255, 255, 255, 0.7)",
@@ -1227,7 +1227,7 @@ function drawCandles(
     const highY = priceToY(candle.high);
     const lowY = priceToY(candle.low);
     const bullish = candle.close >= candle.open;
-    const color = bullish ? "#22c55e" : "#ef4444";
+    const color = bullish ? "#16c784" : "#f0445f";
 
     context.strokeStyle = color;
     context.fillStyle = color;
@@ -1868,7 +1868,7 @@ function TradingChartComponent({
     const liveLatest = visibleCandlesRaw[visibleCandlesRaw.length - 1];
     const latestY = priceToY(liveLatest.close);
 
-    context.strokeStyle = liveLatest.close >= liveLatest.open ? "#22c55e" : "#ef4444";
+    context.strokeStyle = liveLatest.close >= liveLatest.open ? "#16c784" : "#f0445f";
     context.lineWidth = 1.2;
     context.beginPath();
     context.moveTo(left, latestY);
@@ -1881,7 +1881,7 @@ function TradingChartComponent({
       liveLatest.close.toFixed(asset.precision),
       right + 8,
       latestY,
-      liveLatest.close >= liveLatest.open ? "#16a34a" : "#dc2626",
+      liveLatest.close >= liveLatest.open ? "#0f9e63" : "#d42e4a",
     );
 
     const remaining = Math.max(

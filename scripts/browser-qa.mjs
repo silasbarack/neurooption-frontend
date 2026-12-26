@@ -97,6 +97,7 @@ async function makeContext(options) {
     if (isAPI && method === 'GET') {
       telemetry.fixtureHits.push(endpoint);
       if (endpoint === '/auth/recaptcha-config') return fulfill({enabled:false,siteKey:'',version:'v2'});
+      if (endpoint === '/auth/oauth/providers') return fulfill({google:true,x:false,facebook:false});
       if (endpoint === '/account/me') return fulfill(account);
       if (endpoint === '/finance/me') return fulfill({wallet:account.real,mpesa:{configured:Boolean(options.mpesaConfigured),environment:'sandbox',minAmount:1,maxAmount:100000},transactions:[]});
       if (endpoint === '/market-data/quotes') {
@@ -254,27 +255,15 @@ try {
         await noOverflow(page);
         await goldTheme(page);
         if (route.path === '/') {
-          await page.locator('.ho-hero').waitFor({state:'visible'});
-          const primaryInk=await page.locator('.ho-hero-cta .ho-btn-primary').first().evaluate(element=>getComputedStyle(element).color.match(/\d+/g).slice(0,3).map(Number));
+          await page.locator('.mx-hero').waitFor({state:'visible'});
+          const primaryInk=await page.locator('.mx-hero-cta .mx-btn-primary').first().evaluate(element=>getComputedStyle(element).color.match(/\d+/g).slice(0,3).map(Number));
           assert.ok(primaryInk.every(channel=>channel>190),'Blue CTA needs light text for accessible contrast');
-          assert.ok(await page.locator('.ho-hero-cta a').count()>=2,'Hero must provide account and demo actions');
-          assert.ok(await page.locator('.ho-hero .ho-laptop,.ho-hero .ho-phone').count()>0,'Hero must include the trading/device preview');
-          assert.ok(await page.locator('.ho-marquee').count()>0,'Homepage must retain a moving asset strip');
-          assert.ok(await page.locator('.ho-devices').count()>0,'Homepage must retain its device section');
-          // Asset categories live in the Markets menu (desktop) or the mobile menu.
-          let text;
-          if (await page.locator('.ho-nav').isVisible()) {
-            await page.locator('.ho-nav').getByRole('button',{name:/Markets/}).hover();
-            await page.locator('.ho-nav [role="menuitem"]').first().waitFor({state:'visible'});
-            text=(await page.locator('.ho-nav [role="menuitem"]').allInnerTexts()).join(' ');
-            await page.mouse.move(0,0);
-          } else {
-            await page.getByRole('button',{name:'Open menu',exact:true}).click();
-            const menu=page.getByRole('dialog',{name:'Menu',exact:true});
-            text=await menu.innerText();
-            await page.keyboard.press('Escape');
-            await menu.waitFor({state:'hidden'});
-          }
+          assert.ok(await page.locator('.mx-hero-cta a').count()>=2,'Hero must provide account and demo actions');
+          assert.ok(await page.locator('.mx-hero .mx-frame,.mx-hero .mx-phone').count()>0,'Hero must include the trading/device preview');
+          assert.ok(await page.locator('.mx-tape-row').count()>0,'Homepage must retain a moving asset strip');
+          assert.ok(await page.locator('#terminal').count()>0,'Homepage must retain its terminal section');
+          // Asset categories live in the live market board's tabs.
+          const text=(await page.getByRole('tablist',{name:'Market categories'}).getByRole('tab').allInnerTexts()).join(' ');
           for (const category of [/Forex|Currencies/i,/Crypto/i,/Stocks/i,/Commodities/i]) assert.match(text,category,'Homepage must present asset categories');
         }
         if (route.path === '/markets') {
@@ -318,12 +307,12 @@ try {
 
   for (const width of [1440,390]) {
     await scenario('guest-hero-actions-'+width,{path:'/',width,auth:false},async page => {
-      await page.locator('.ho-hero-cta a[href="/register"]').first().click();
+      await page.locator('.mx-hero-cta a[href="/register"]').first().click();
       await page.waitForURL(url => url.pathname === '/register');
       await page.locator('input[type="email"]').waitFor({state:'visible'});
       await page.goto(baseURL+'/',{waitUntil:'domcontentloaded'});
       await settle(page);
-      await page.locator('.ho-hero-cta a[href="/trading"]').first().click();
+      await page.locator('.mx-hero-cta a[href="/trading"]').first().click();
       await page.waitForURL(url => url.pathname === '/login');
     });
   }
