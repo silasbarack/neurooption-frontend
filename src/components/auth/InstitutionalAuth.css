@@ -11,6 +11,21 @@ main.au :is(.au-card-icon,.au-feature-icon){background:#0d315e;color:#2cc2c4;box
 main.au .au-submit{background:#0879ad;box-shadow:none;border-radius:5px}
 main.au .au-submit:hover:not(:disabled){background:#0a8bc1}
 main.au .au-check,main.au .au-register{color:#a7b9ce}
-@media(min-width:1050px){main.au .au-main.is-stacked{max-width:1360px;gap:36px 70px;align-items:center}main.au .au-main.is-stacked:has(.au-showcase){grid-template-columns:minmax(0,1.15fr) minmax(420px,.85fr);grid-template-areas:"hero form" "showcase form"}main.au .au-showcase{grid-area:showcase}main.au .au-hero{grid-area:hero}main.au .au-card{grid-area:form}}
+@media(min-width:1050px){
+main.au .au-main.is-stacked{max-width:1360px;gap:24px 64px;grid-template-columns:minmax(0,1fr) 500px;align-items:start}
+main.au .au-main.is-stacked:has(.au-showcase){grid-template-columns:minmax(0,1fr) 500px;grid-template-areas:"hero card" "show card"}
+main.au .au-main.is-stacked:not(:has(.au-showcase)){grid-template-areas:"hero card";align-items:center}
+main.au .au-main.is-stacked .au-hero{grid-area:hero;min-width:0}
+main.au .au-main.is-stacked .au-card{grid-area:card;min-width:0}
+main.au .au-main.is-stacked .au-showcase{grid-area:show;min-width:0}
+}
+
 main.au .au-workspace-preview{margin:0;border:1px solid #314960;border-radius:8px;padding:10px;background:#101b2a;min-width:0}
 main.au .au-workspace-preview figcaption{font-size:11px;color:#a7b9ce;padding:3px 4px 10px}
+main.au{--au-navy:#eaf4ff;--au-text:#eaf4ff;--au-muted:#a7b9ce;--au-faint:#8ca2ba;--au-line:#293c50;--au-line-strong:#405b72;--au-field:#142235;--au-accent:#2cc2c4;--au-teal:#17adb4;--surface-primary:#101b2a;--surface-secondary:#142235;--background-secondary:#142235;--text-primary:#eaf4ff;--text-secondary:#a7b9ce;--text-muted:#8ca2ba;--border-primary:#293c50;--brand-primary:#eaf4ff;--brand-secondary:#2cc2c4;--brand-soft-strong:#16344d}
+html main.au .au-input,html main.au .au-input input{background:#142235;color:#eaf4ff;border-color:#314960;border-radius:5px}
+main.au .au-language select{color:#eaf4ff}
+main.au .au-showcase .hd-menu{display:none}
+main.au .au-showcase .hd-body{grid-template-columns:minmax(0,1fr) 150px}
+main.au .au-showcase .hd-tickers{display:none}
+@media(max-width:700px){main.au .au-showcase .hd-body{grid-template-columns:minmax(0,1fr)}main.au .au-showcase .hd-trade{display:none}}

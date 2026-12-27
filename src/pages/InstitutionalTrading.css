@@ -22,3 +22,8 @@
 .nt-page.nt-premium .nt-open-trades-head{border-color:#314960}
 @media(min-width:981px){.nt-page.nt-premium .nt-page-body{grid-template-columns:174px minmax(0,1fr) 300px;gap:1px;padding:0;background:#26394e}.nt-page.nt-premium .nt-page-body:has(.nt-sidebar.is-collapsed){grid-template-columns:58px minmax(0,1fr) 300px}.nt-page.nt-premium .nt-quick-menu{display:none}.nt-page.nt-premium .nt-sidebar{padding:12px 8px;gap:4px;align-items:stretch}.nt-page.nt-premium .nt-sidebar button{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;min-height:45px;padding:8px 12px;width:100%}.nt-page.nt-premium .nt-sidebar button small{font-size:12px}.nt-page.nt-premium .nt-sidebar.is-collapsed button{justify-content:center;padding:8px}.nt-page.nt-premium .nt-sidebar.is-collapsed button small{display:none}.nt-page.nt-premium .nt-main-chart{grid-template-rows:62px 46px minmax(0,1fr) auto}.nt-page.nt-premium .nt-trade-panel{gap:15px;padding:20px}.nt-page.nt-premium .nt-trade-panel .nt-open-trades{padding-top:12px}.nt-page.nt-premium .nt-header{padding-left:18px;padding-right:18px}}
 @media(max-width:980px){.nt-page.nt-premium .nt-trade-panel{background:#101b2a}.nt-page.nt-premium .nt-chart-toolbar{background:transparent}}
+.nt-page.nt-premium{--neo-text:#eaf4ff;--neo-muted:#a7b9ce;--neo-line:#293c50}
+.nt-page.nt-premium .nt-account-bar{background:transparent}
+.nt-page.nt-premium .nt-open-trades-head h3{color:#eaf4ff}
+.nt-page.nt-premium .nt-asset-trigger-payout{color:#69e0b4}
+.nt-page.nt-premium .nt-asset-favorite{background:#142235;border-color:#314960;color:#a7b9ce}

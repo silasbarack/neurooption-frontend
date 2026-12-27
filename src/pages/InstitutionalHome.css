@@ -35,3 +35,7 @@
 .ho .ho-footer{background:#080e18;color:#a7b9ce}
 @media(max-width:1000px){.ho .ho-container{width:calc(100% - 40px)}.ho .ho-hero-grid{grid-template-columns:1fr;gap:32px;min-height:0}.ho .ho-hero{padding-top:48px}.ho .institutional-preview{max-width:720px}}
 @media(max-width:600px){.ho .ho-container{width:calc(100% - 32px)}.ho .ho-header-inner{height:66px}.ho .ho-logo img{height:42px}.ho .ho-hero{padding-top:30px}.ho .ho-hero h1{font-size:43px}.ho .ho-lead{font-size:15px;line-height:1.55}.ho .ho-hero-cta{margin-top:20px}.ho .ho-btn{padding:0 14px;min-height:44px}.ho .institutional-preview{padding:7px}.ho .institutional-preview .hd-menu,.ho .institutional-preview .hd-trade,.ho .institutional-preview .hd-tickers{display:none}.ho .institutional-preview .hd-body{grid-template-columns:1fr}.ho .institutional-preview .hd-topup,.ho .institutional-preview .hd-icon{display:none}.ho .ho-section{padding:44px 0}.ho .ho-facts>div{padding:12px}.ho .ho-risk{color:#b2c3d6}}
+.ho{--ho-veil:rgba(9,17,29,.96);--ho-veil-sand:rgba(16,27,42,.96)}
+.ho :is(#markets,#demo,#security,#faq){background:#09111d}
+.ho :is(#platform,#start,#payments){background:#101b2a}
+.ho .institutional-preview{--surface-primary:#101b2a;--surface-secondary:#142235;--background-secondary:#142235;--text-primary:#eaf4ff;--text-secondary:#a7b9ce;--text-muted:#8ca2ba;--border-primary:#293c50;--brand-primary:#eaf4ff;--brand-secondary:#2cc2c4;--brand-soft-strong:#16344d}

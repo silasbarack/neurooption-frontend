@@ -73,7 +73,7 @@ async function makeContext(options) {
   const telemetry = {pageErrors:[],consoleErrors:[],fixtureHits:[],mutations:[],unexpectedRequests:[],externalRequestsBlocked:0};
   await context.addInitScript(({auth,user,admin}) => {
     if(admin) sessionStorage.setItem('neurooption_admin_session','preview-only-admin-token');
-    const label=document.createElement('div'); label.textContent='ISOLATED DESIGN PREVIEW · SYNTHETIC DATA'; label.style.cssText='position:fixed;bottom:4px;right:5px;background:#17283b;color:#fff;font:10px Arial;padding:4px 7px;z-index:99999;pointer-events:none;border:1px solid #4b6c85;border-radius:3px'; document.addEventListener('DOMContentLoaded',()=>document.body.append(label));
+    const label=document.createElement('div'); label.textContent='ISOLATED DESIGN PREVIEW · SYNTHETIC DATA'; label.style.cssText='position:fixed;top:83px;right:5px;background:#17283b;color:#fff;font:10px Arial;padding:4px 7px;z-index:99999;pointer-events:none;border:1px solid #4b6c85;border-radius:3px'; document.addEventListener('DOMContentLoaded',()=>document.body.append(label));
     if (auth) {
       // Exercise the app's supported sessionStorage token path.
       sessionStorage.setItem('neurooption_token','qa-synthetic-token-not-a-live-credential');
@@ -89,7 +89,7 @@ async function makeContext(options) {
     const method = request.method();
     const headers = {'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type, Authorization, Accept','Access-Control-Allow-Methods':'GET, HEAD, OPTIONS'};
     const fulfill = (body,status=200) => route.fulfill({status,headers,contentType:'application/json',body:JSON.stringify(body)});
-    const isAPI = /^\/(?:account|finance|payments|market-data|market|trading-engine|wallet|auth|users|admin)\//.test(endpoint);
+    const isAPI = /^\/(?:account|finance|payments|market-data|market|trading-engine|wallet|auth|users|admin|support)\//.test(endpoint);
     if (url.pathname.includes('/socket.io/')) return fulfill({message:'Sockets isolated by QA'},503);
     if (isAPI && method === 'OPTIONS') return route.fulfill({status:204,headers});
     if (isAPI && !['GET','HEAD','OPTIONS'].includes(method)) {
@@ -100,6 +100,7 @@ async function makeContext(options) {
       telemetry.fixtureHits.push(endpoint);
       if (endpoint === '/admin/session') return fulfill({admin:{id:'preview-admin',fullName:'Preview Administrator',email:'preview@example.invalid',role:'SUPER_ADMIN'},permissions:['overview','users','userStatus','kyc','finance','trading','support','emails','audit','team']});
       if (endpoint === '/admin/console/overview') return fulfill({generatedAt:new Date().toISOString(),users:{total:1248,new24h:18,new7d:96,byStatus:{ACTIVE:1040,PENDING_KYC:180,SUSPENDED:18,LOCKED:10}},queues:{kycPending:12,ticketsOpen:8,newsletterSubscribers:420,depositsPending:{count:4,amount:12000},withdrawalsPending:{count:3,amount:18500}},money7d:{deposits:{count:34,amount:142000},withdrawals:{count:20,amount:91000},currency:'KES'},trading24h:{trades:240,openTrades:12,volumeUsd:1300,winRate:null},signups14d:Array.from({length:14},(_,i)=>({day:new Date(Date.now()-(13-i)*86400000).toISOString(),signups:8+(i*7)%19})),recentActivity:[]});
+      if (endpoint === '/support/tickets') return fulfill([]);
       if (endpoint === '/auth/recaptcha-config') return fulfill({enabled:false,siteKey:'',version:'v2'});
       if (endpoint === '/account/me') return fulfill(account);
       if (endpoint === '/finance/me') return fulfill({wallet:account.real,mpesa:{configured:Boolean(options.mpesaConfigured),environment:'sandbox',minAmount:1,maxAmount:100000},transactions:[]});

@@ -22,3 +22,14 @@
 .neo-shell .fin-real{background:#0d315e;color:#fff;border-color:#314960}
 .neo-shell :is(.fin-method,.fin-amount,.fin-banner,.fin-note,.fin-empty,.fin-form,.fin-tx-list li){border-color:#314960}
 @media(min-width:1100px){.neo-shell{padding-left:224px}.neo-shell .institutional-rail{display:flex;flex-direction:column;gap:26px;position:fixed;inset:0 auto 0 0;width:224px;background:#101b2a;border-right:1px solid #293c50;padding:18px 14px;z-index:45}.neo-shell .institutional-rail .neo-brand{align-self:flex-start}.neo-shell .institutional-rail nav{display:grid;gap:4px}.neo-shell .institutional-rail nav a{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:5px;color:#a7b9ce;text-decoration:none;font-size:13px;font-weight:600}.neo-shell .institutional-rail nav a:hover,.neo-shell .institutional-rail nav a.is-active{background:#16344d;color:#eef6ff}.neo-shell .institutional-rail nav a.is-active svg{color:#2cc2c4}.neo-shell .neo-topbar .neo-topbar-brand,.neo-shell .neo-topnav{display:none}.neo-shell .neo-topbar-inner{max-width:none;padding:0 36px;justify-content:space-between}.neo-shell .neo-topbar-title{display:block;font-size:17px;font-weight:650}.neo-shell .neo-shell-main{max-width:1480px;padding:36px 44px}.neo-shell .ac{max-width:100%;grid-template-columns:1fr 1.25fr;gap:22px}}
+/* Rebind aliases locally: root-level aliases would otherwise resolve to the old light palette. */
+.neo-shell{--neo-bg:#09111d;--neo-bg-2:#09111d;--neo-panel:#101b2a;--neo-panel-2:#142235;--neo-panel-3:#17283a;--neo-line:#293c50;--neo-line-strong:#405b72;--neo-text:#eaf4ff;--neo-muted:#a7b9ce;--neo-faint:#8ca2ba;--neo-ink:#eaf4ff;--neo-ink-muted:#a7b9ce;--neo-accent:#2cc2c4;--neo-blue:#2cc2c4;--neo-accent-soft:#16344d;--neo-green:#34cb97;--neo-light:#142235;--neo-light-2:#17283a;--gold:#17adb4;--gold-strong:#2cc2c4}
+html .neo-shell :is(h1,h2,h3,.fin-card-head h2,.ac-tile,.ac-details dd){color:#eaf4ff}
+html .neo-shell :is(.neo-tabs button,.ac-switch button){color:#a7b9ce}
+html .neo-shell :is(.neo-tabs button.is-active,.ac-switch button.is-active){color:#2cc2c4;background:#16344d}
+html .neo-shell :is(.neo-avatar,.neo-topbar-avatar,.ac-tile-icon,.ac-progress-icon){background:#0d315e!important;color:#2cc2c4!important;box-shadow:none!important;border-color:#314960}
+html .neo-shell .ac-switch{background:#142235;border-color:#293c50}
+html .neo-shell .ac-progress-bar i{background:#17adb4}
+html .neo-shell .ac-wallet .ac-actions .neo-btn-primary{background:#0879ad}
+html .neo-shell .fin-method{border-radius:7px}
+@media(min-width:1100px){html .neo-shell .fin-method-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}html .neo-shell .fin-method-logo{max-width:100%;width:94px}html .neo-shell .fin-method-main{padding:14px;gap:12px}}
