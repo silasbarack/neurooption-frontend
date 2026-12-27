@@ -1,7 +1,10 @@
+import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
 import {
   Award,
+  PanelLeftClose,
+  PanelLeftOpen,
   CandlestickChart,
   ChartNoAxesColumn,
   CircleHelp,
@@ -29,9 +32,11 @@ const items: Array<[LucideIcon, string, string?]> = [
 export default function TradingSidebar() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <aside className="nt-sidebar">
+    <aside className={`nt-sidebar ${collapsed ? "is-collapsed" : ""}`} aria-label="Trading navigation">
+      <button type="button" className="institutional-collapse" onClick={() => setCollapsed(v => !v)} aria-label={collapsed ? "Expand navigation" : "Collapse navigation"} aria-expanded={!collapsed}>{collapsed ? <PanelLeftOpen size={19} /> : <PanelLeftClose size={19} />}<small>Workspace</small></button>
       {items.map(([Icon, label, path]) => (
         <button
           key={label}

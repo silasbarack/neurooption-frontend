@@ -1,0 +1,24 @@
+.nt-page.nt-premium{
+ --nt-ivory:#101b2a;--nt-sand:#09111d;--nt-ink:#edf5ff;--nt-ink-2:#c1d4e6;--nt-teal:#2cc2c4;--nt-gold:#17adb4;--nt-gold-deep:#17adb4;--nt-hairline:#26394e;
+ --background-secondary:#09111d;--surface-primary:#101b2a;--surface-secondary:#142235;--surface-hover:#1b3046;--border-primary:#26394e;--border-strong:#405b72;--text-primary:#eaf4ff;--text-secondary:#aabed2;--text-muted:#839bb4;--brand-primary:#0d315e;--brand-secondary:#2cc2c4;--brand-soft-strong:#123646;--cta-gradient:linear-gradient(120deg,#0d315e,#0879ad);--positive:#34cb97;--negative:#f26b7c;--shadow-sm:none;--shadow-md:none;--shadow-lg:0 14px 40px #0006;
+ background:#09111d;color-scheme:dark;font-family:Inter,Roboto,Arial,sans-serif}
+.nt-page.nt-premium :is(.nt-header,.nt-main-chart,.nt-trade-panel,.nt-sidebar,.nt-quick-menu,.nt-chart-toolbar,.nt-page-asset,.nt-chart-clock-sync,.nt-bottom-nav){background:#101b2a;border-color:#26394e;box-shadow:none;border-radius:0}
+.nt-page.nt-premium :is(.nt-market-status,.account-balance-selector,.nt-fullscreen,.nt-tool-btn,.nt-asset-trigger,.nt-white-field,.nt-white-input,.nt-asset-menu){background:#142235;color:#eaf4ff;border-color:#314960;border-radius:5px;box-shadow:none}
+.nt-page.nt-premium :is(.nt-header .neurooption-logo-picture){background:#fff;padding:2px 7px;border-radius:5px}
+.nt-page.nt-premium .deposit-shortcut-btn{background:#0879ad;border-radius:5px;box-shadow:none}
+.nt-page.nt-premium .nt-avatar{background:#0d315e;color:#c1eff3;box-shadow:none}
+.nt-page.nt-premium .nt-sidebar button.active{background:#16344d;color:#eaf4ff;box-shadow:none;border-radius:5px}
+.nt-page.nt-premium .nt-sidebar button.active::before{background:#17adb4}
+.nt-page.nt-premium .nt-chart-canvas-wrap:not([data-chart-bg="white"]),.nt-page.nt-premium .nt-chart-wrap{background:#0a1422}
+.nt-page.nt-premium .nt-panel-ticker{background:#142235;border-color:#314960;border-radius:5px;box-shadow:none}
+.nt-page.nt-premium .nt-white-payout{background:#10342f;border-color:#215749;border-radius:5px}
+.nt-page.nt-premium .nt-white-payout :is(span,strong,small){color:#69e0b4}
+.nt-page.nt-premium :is(.nt-buy,.nt-sell){border-radius:5px;box-shadow:none}
+.nt-page.nt-premium .nt-buy,.nt-page.nt-premium .nt-buy:hover:not(:disabled){background:#138a62}
+.nt-page.nt-premium .nt-sell,.nt-page.nt-premium .nt-sell:hover:not(:disabled){background:#bd4359}
+.nt-page.nt-premium :is(.nt-buy,.nt-sell)::after{display:none}
+.nt-page.nt-premium .nt-bottom-nav button.active{background:#16344d;color:#eaf4ff}
+.nt-page.nt-premium .nt-sidebar .institutional-collapse{border-bottom:1px solid #314960;color:#2cc2c4}
+.nt-page.nt-premium .nt-open-trades-head{border-color:#314960}
+@media(min-width:981px){.nt-page.nt-premium .nt-page-body{grid-template-columns:174px minmax(0,1fr) 300px;gap:1px;padding:0;background:#26394e}.nt-page.nt-premium .nt-page-body:has(.nt-sidebar.is-collapsed){grid-template-columns:58px minmax(0,1fr) 300px}.nt-page.nt-premium .nt-quick-menu{display:none}.nt-page.nt-premium .nt-sidebar{padding:12px 8px;gap:4px;align-items:stretch}.nt-page.nt-premium .nt-sidebar button{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;min-height:45px;padding:8px 12px;width:100%}.nt-page.nt-premium .nt-sidebar button small{font-size:12px}.nt-page.nt-premium .nt-sidebar.is-collapsed button{justify-content:center;padding:8px}.nt-page.nt-premium .nt-sidebar.is-collapsed button small{display:none}.nt-page.nt-premium .nt-main-chart{grid-template-rows:62px 46px minmax(0,1fr) auto}.nt-page.nt-premium .nt-trade-panel{gap:15px;padding:20px}.nt-page.nt-premium .nt-trade-panel .nt-open-trades{padding-top:12px}.nt-page.nt-premium .nt-header{padding-left:18px;padding-right:18px}}
+@media(max-width:980px){.nt-page.nt-premium .nt-trade-panel{background:#101b2a}.nt-page.nt-premium .nt-chart-toolbar{background:transparent}}

@@ -1,0 +1,24 @@
+.neo-shell{
+ --lx-ivory:#101b2a;--lx-sand:#09111d;--lx-ink:#eaf4ff;--lx-ink-2:#c1d2e4;--lx-teal:#2cc2c4;--lx-gold:#17adb4;--lx-gold-deep:#2cc2c4;--lx-hairline:#293c50;--lx-navy-card:linear-gradient(135deg,#0d315e,#102235);
+ --background-primary:#09111d;--background-secondary:#09111d;--background-tertiary:#17283a;--surface-primary:#101b2a;--surface-secondary:#142235;--surface-hover:#1b3046;--border-primary:#293c50;--border-strong:#405b72;--text-primary:#eaf4ff;--text-secondary:#a7b9ce;--text-muted:#8ca2ba;--brand-primary:#0d315e;--brand-secondary:#2cc2c4;--brand-soft:#17364b;--brand-soft-strong:#19455a;--cta-gradient:linear-gradient(120deg,#0d315e,#0879ad);--positive:#34cb97;--positive-strong:#53dbaa;--negative-strong:#ff8796;--shadow-sm:none;--shadow-md:none;--shadow-lg:0 12px 32px #0006; color-scheme:dark;background:#09111d;color:#eaf4ff;font-family:Inter,Roboto,Arial,sans-serif}
+.neo-shell :is(.neo-topbar,.neo-bottomnav,.neo-drawer){background:#101b2a;border-color:#293c50;box-shadow:none}
+.neo-shell :is(.neo-card,.np-card,.np-stat-card,.fin-card,.np-table-wrap){background:#101b2a;border:1px solid #293c50;border-radius:8px;box-shadow:none}
+.neo-shell :is(.neo-btn,.np-btn,.fin-btn,.neo-icon-btn,.np-tab){border-radius:5px}
+.neo-shell :is(.neo-btn-primary,.np-btn-primary,.fin-btn-blue){background:#0879ad;color:white;box-shadow:none}
+.neo-shell :is(.neo-btn-outline,.neo-icon-btn,.neo-balance-chip,.np-tab,.neo-tabs){background:#142235;color:#eaf4ff;border-color:#314960}
+.neo-shell :is(.neo-input,.np-input,.np-select,.fin-input,input[type=text],input[type=email],input[type=tel],input[type=number],input[type=search],input[type=password],select,textarea){background-color:#142235;color:#eaf4ff;border-color:#314960}
+.neo-shell :is(.neo-tabs button.is-active,.np-tab.active){background:#0d315e;color:#fff;box-shadow:none}
+.neo-shell .np-table th{background:#142235;color:#a7b9ce}
+.neo-shell .np-table td{border-color:#293c50}
+.neo-shell .np-table tbody tr:hover{background:#17283a}
+.neo-shell .neo-brand{background:#fff;border-radius:5px;padding:2px 7px}
+.neo-shell .neo-topnav a{color:#a7b9ce}
+.neo-shell .neo-topnav a.is-active{color:#eaf4ff}
+.neo-shell .institutional-rail{display:none}
+.neo-shell .ac-wallet{background:linear-gradient(135deg,#0d315e,#101b2a)}
+.neo-shell .ac-tiles{grid-template-columns:1fr 1fr}
+.neo-shell .ac-tile{display:flex;align-items:center;text-align:left;justify-content:flex-start;gap:12px;padding:14px}
+.neo-shell .ac-tile-chevron{position:static;margin-left:auto}
+.neo-shell .fin-real{background:#0d315e;color:#fff;border-color:#314960}
+.neo-shell :is(.fin-method,.fin-amount,.fin-banner,.fin-note,.fin-empty,.fin-form,.fin-tx-list li){border-color:#314960}
+@media(min-width:1100px){.neo-shell{padding-left:224px}.neo-shell .institutional-rail{display:flex;flex-direction:column;gap:26px;position:fixed;inset:0 auto 0 0;width:224px;background:#101b2a;border-right:1px solid #293c50;padding:18px 14px;z-index:45}.neo-shell .institutional-rail .neo-brand{align-self:flex-start}.neo-shell .institutional-rail nav{display:grid;gap:4px}.neo-shell .institutional-rail nav a{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:5px;color:#a7b9ce;text-decoration:none;font-size:13px;font-weight:600}.neo-shell .institutional-rail nav a:hover,.neo-shell .institutional-rail nav a.is-active{background:#16344d;color:#eef6ff}.neo-shell .institutional-rail nav a.is-active svg{color:#2cc2c4}.neo-shell .neo-topbar .neo-topbar-brand,.neo-shell .neo-topnav{display:none}.neo-shell .neo-topbar-inner{max-width:none;padding:0 36px;justify-content:space-between}.neo-shell .neo-topbar-title{display:block;font-size:17px;font-weight:650}.neo-shell .neo-shell-main{max-width:1480px;padding:36px 44px}.neo-shell .ac{max-width:100%;grid-template-columns:1fr 1.25fr;gap:22px}}

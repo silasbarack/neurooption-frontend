@@ -14,6 +14,8 @@ import { api } from "../api/api";
 import type { MarketQuote } from "../api";
 import { getToken } from "../utils/storage";
 import "./Home.css";
+import HeroDashboard from "../components/landing/HeroDashboard";
+import "./InstitutionalHome.css";
 
 const NAV = [
   { label: "Platform", to: "#platform" },
@@ -137,37 +139,9 @@ function shortName(symbol: string) {
   return symbol.replace(/\s*OTC$/i, "");
 }
 
-/** The real trading screen in a browser window, with the phone screen beside it. */
+/** An explicitly illustrative workspace; it is not a real account or a live quote. */
 function HeroScreens() {
-  return (
-    <div className="ho-screens" aria-label="The NeuroOption trading screen in a browser and on a phone">
-      <figure className="ho-window">
-        <div className="ho-window-bar" aria-hidden="true">
-          <span /><span /><span />
-          <em>neurooption.com/trading</em>
-        </div>
-        <img
-          src="/landing/screens/trading-desktop.webp?v=2"
-          srcSet="/landing/screens/trading-desktop-960.webp?v=2 960w, /landing/screens/trading-desktop.webp?v=2 1600w"
-          sizes="(max-width: 900px) 92vw, 700px"
-          alt="NeuroOption trading screen on desktop: EUR/USD OTC candlestick chart with the trade panel"
-          width={1600}
-          height={1000}
-          fetchPriority="high"
-          decoding="async"
-        />
-      </figure>
-      <figure className="ho-handset">
-        <img
-          src="/landing/screens/trading-mobile.webp?v=2"
-          alt="NeuroOption trading screen on a phone: live chart with BUY and SELL buttons"
-          width={585}
-          height={1266}
-          decoding="async"
-        />
-      </figure>
-    </div>
-  );
+  return <figure className="institutional-preview"><figcaption>Illustrative demo workspace · not live market data</figcaption><HeroDashboard /></figure>;
 }
 
 /** Live prices as a market board: one row per asset. */
@@ -371,10 +345,10 @@ export default function LandingPage() {
             <div className="ho-hero-grid">
               <div className="ho-hero-copy">
                 <p className="ho-kicker">Fixed-time trading platform</p>
-                <h1>Trade with <em>clarity,</em> not noise.</h1>
+                <h1>Markets in focus.<br /><em>Control in your hands.</em></h1>
                 <p className="ho-lead">
-                  A calm, fast trading platform for 100+ global markets. Learn on a free demo account,
-                  then trade for real with <span className="ho-nowrap">M-Pesa</span> when you are ready.
+                  Explore fixed-time markets with advanced charting, transparent trade parameters and a free demo account,
+                  before deciding whether real trading is right for you.
                 </p>
                 <div className="ho-hero-cta">
                   <PrimaryLink to="/trading">Start on demo <ArrowRight size={17} aria-hidden="true" /></PrimaryLink>
@@ -383,6 +357,7 @@ export default function LandingPage() {
               </div>
               <HeroScreens />
             </div>
+            <p className="institutional-risk">Fixed-time trading is high risk. You can lose your entire stake.</p>
             <dl className="ho-facts">
               {FACTS.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
             </dl>

@@ -19,6 +19,7 @@ import AuditView from "./admin/AuditView";
 import TeamView from "./admin/TeamView";
 import EmailsView from "./admin/EmailsView";
 import "./admin/AdminConsole.css";
+import "./admin/InstitutionalAdmin.css";
 
 type NavItem = { area: Area; text: string; icon: ReactNode; group: "Operations" | "Compliance" | "Administration" };
 

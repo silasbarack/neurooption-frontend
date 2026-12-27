@@ -1,0 +1,16 @@
+main.au{--lx-ivory:#101b2a;--lx-paper:#09111d;--lx-ink:#eaf4ff;--lx-text:#a7b9ce;--lx-muted:#8ca2ba;--lx-teal:#2cc2c4;--lx-gold:#17adb4;--lx-hairline:#293c50;background:radial-gradient(ellipse at 15% 40%,#0d315e80,transparent 60%),#09111d;color:#eaf4ff;color-scheme:dark}
+main.au :is(.au-header,.au-footer){background:#09111d;color:#a7b9ce}
+main.au .au-brand{background:#fff;border-radius:5px;padding:4px 12px}
+main.au .au-card{background:#101b2a;border:1px solid #314960;border-radius:8px;box-shadow:0 20px 70px #0005}
+main.au .au-card::before{background:#17adb4;height:2px}
+main.au .au-hero h1 span{font-family:inherit;font-style:normal;font-weight:700}
+main.au .au-hero h1{font-weight:720}
+main.au :is(.au-language,.au-input,.au-benefits li,.au-trust){background:#142235;border-color:#314960;color:#eaf4ff}
+main.au .au-input input{color:#eaf4ff}
+main.au :is(.au-card-icon,.au-feature-icon){background:#0d315e;color:#2cc2c4;box-shadow:none;border-radius:6px}
+main.au .au-submit{background:#0879ad;box-shadow:none;border-radius:5px}
+main.au .au-submit:hover:not(:disabled){background:#0a8bc1}
+main.au .au-check,main.au .au-register{color:#a7b9ce}
+@media(min-width:1050px){main.au .au-main.is-stacked{max-width:1360px;gap:36px 70px;align-items:center}main.au .au-main.is-stacked:has(.au-showcase){grid-template-columns:minmax(0,1.15fr) minmax(420px,.85fr);grid-template-areas:"hero form" "showcase form"}main.au .au-showcase{grid-area:showcase}main.au .au-hero{grid-area:hero}main.au .au-card{grid-area:form}}
+main.au .au-workspace-preview{margin:0;border:1px solid #314960;border-radius:8px;padding:10px;background:#101b2a;min-width:0}
+main.au .au-workspace-preview figcaption{font-size:11px;color:#a7b9ce;padding:3px 4px 10px}

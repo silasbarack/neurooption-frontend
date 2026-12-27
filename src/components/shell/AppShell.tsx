@@ -6,10 +6,11 @@ import { ChevronLeft, Menu, Plus } from "lucide-react";
 import BrandLogo from "../branding/BrandLogo";
 import Avatar from "./Avatar";
 import MenuDrawer from "./MenuDrawer";
-import { BOTTOM_NAV, TOP_NAV, isActivePath } from "./navItems";
+import { BOTTOM_NAV, TOP_NAV, MENU_NAV, isActivePath } from "./navItems";
 import { useAccount } from "./useAccount";
 import "./AppShell.css";
 import "./AppLuxe.css";
+import "./InstitutionalShell.css";
 
 type AppShellProps = {
   children: ReactNode;
@@ -80,6 +81,10 @@ export default function AppShell({ children, title, backTo, wide }: AppShellProp
         </div>
       </header>
 
+      <aside className="institutional-rail" aria-label="Workspace navigation">
+        <BrandLogo to="/trading" size="sm" />
+        <nav>{MENU_NAV.map(({path,label,icon:Icon}) => <Link key={path} to={path} aria-current={isActivePath(pathname,path) ? "page" : undefined} className={isActivePath(pathname,path) ? "is-active" : ""}><Icon size={18}/><span>{label}</span></Link>)}</nav>
+      </aside>
       <main id="app-content" className={`neo-shell-main ${wide ? "is-wide" : ""}`}>{children}</main>
 
       <nav className="neo-bottomnav" aria-label="Main">

@@ -1,0 +1,10 @@
+.nx-shell,.nx-auth{--bg:#09111d;--bg-2:#101b2a;--panel:#101b2a;--panel-solid:#101b2a;--panel-2:#142235;--line:#293c50;--line-2:#405b72;--brand:#0879ad;--brand-2:#2cc2c4;--gold:#17adb4;--radius:7px;--shadow:none;background:#09111d;color-scheme:dark}
+.nx-shell .nx-sidebar{background:#101b2a;width:248px;flex-basis:248px}
+.nx-shell .nx-topbar{background:#101b2a}
+.nx-shell .nx-nav-item{border-radius:5px}
+.nx-shell .nx-nav-item.is-active{background:#16344d}
+.nx-shell .nx-btn-primary,.nx-auth .nx-btn-primary{background:#0879ad;box-shadow:none}
+.nx-shell :is(.nx-btn,.nx-kpi,.nx-panel,.nx-icon-btn),.nx-auth .nx-btn{border-radius:6px}
+.nx-shell .nx-content{max-width:1600px}
+.nx-shell .nx-brand a{background:#fff;border-radius:5px}
+@media(max-width:900px){.nx-shell .nx-sidebar{width:248px}}

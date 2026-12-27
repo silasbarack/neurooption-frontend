@@ -59,6 +59,7 @@ import {
 } from "../components/trading/marketSocket";
 import "./TradingPremium.css";
 import "./TradingLuxe.css";
+import "./InstitutionalTrading.css";
 import KenyaClock from "../components/trading/KenyaClock";
 import AssetPayoutBadge from "../components/trading/AssetPayoutBadge";
 import {
